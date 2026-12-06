@@ -74,12 +74,14 @@ def generate_g(p, q):
     return g
 
 
-def diffie_hellman(p, g):
+def diffie_hellman(p, g, a=None, b=None):
     # Alice chooses a private integer
-    a = secrets.randbelow(p - 3) + 2
+    if a is None:
+        a = secrets.randbelow(p - 3) + 2
 
     # Bob chooses a private integer
-    b = secrets.randbelow(p - 3) + 2
+    if b is None:
+        b = secrets.randbelow(p - 3) + 2
 
     # Alice calculates her public value
     A = pow(g, a, p)

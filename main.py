@@ -1,7 +1,8 @@
 import secrets
 
-from diffie_hellman import generate_safe_prime, generate_g, diffie_hellman
+from diffie_hellman import generate_safe_prime, generate_g, diffie_hellman, miller_rabin
 from encryption import derive_aes_key, encrypt_message, decrypt_message
+from attacks import brute_force_attack, man_in_the_middle_attack
 
 
 def main():
@@ -37,6 +38,12 @@ def main():
 
     print("Decrypted message:", decrypted_message)
     print("Messages match:", message == decrypted_message)
+
+    # Step 7: Demonstrate Eve's brute-force attack
+    brute_force_attack(message)
+
+    # Step 8: Demonstrate Eve's man-in-the-middle attack
+    man_in_the_middle_attack(message)
 
 
 if __name__ == "__main__":
